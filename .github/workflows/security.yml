@@ -40,8 +40,9 @@ permissions: {}
 jobs:
   scan:
     name: scan
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # RUNNER_LINUX (caller repo variable) picks the runner: unset = ubuntu-latest.
+    runs-on: ${{ fromJSON(vars.RUNNER_LINUX || '"ubuntu-latest"') }}
+    timeout-minutes: 25
     permissions:
       contents: read
     outputs:
@@ -242,7 +243,7 @@ jobs:
       ${{ always() && inputs.open-issue && needs.scan.result != 'cancelled' && needs.scan.result != 'skipped' &&
       (github.event_name == 'schedule' ||
       (github.event_name == 'push' && github.ref_name == github.event.repository.default_branch)) }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON(vars.RUNNER_LINUX || '"ubuntu-latest"') }}
     timeout-minutes: 5
     permissions:
       issues: write
