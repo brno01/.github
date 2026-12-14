@@ -82,6 +82,9 @@ jobs:
           fetch "https://github.com/rhysd/actionlint/releases/download/v${ACTIONLINT_VERSION}/actionlint_${ACTIONLINT_VERSION}_linux_amd64.tar.gz" \
             "$ACTIONLINT_SHA256" "$RUNNER_TEMP/actionlint.tar.gz"
           tar -xzf "$RUNNER_TEMP/actionlint.tar.gz" -C "$bin" actionlint
+          # Put the pipx executables next to the other scanners (already on GITHUB_PATH): the self-hosted runner image
+          # does not have ~/.local/bin on its PATH, so a default pipx install is not found there.
+          export PIPX_BIN_DIR="$bin"
           pipx install --quiet "semgrep==${SEMGREP_VERSION}"
           pipx install --quiet "zizmor==${ZIZMOR_VERSION}"
           echo "$bin" >> "$GITHUB_PATH"
